@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:TEAMS-DRAFT-{#####}",
+ "creation": "2026-02-22 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "teams_account",
+  "status",
+  "column_break_1",
+  "source",
+  "created_at",
+  "section_break_recipient",
+  "recipient_type",
+  "recipient_email",
+  "recipient_chat_id",
+  "column_break_2",
+  "recipient_display_name",
+  "resolved_chat_id",
+  "section_break_content",
+  "subject",
+  "content",
+  "section_break_result",
+  "sent_at",
+  "sent_message_id",
+  "error_message"
+ ],
+ "fields": [
+  {
+   "fieldname": "teams_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Teams Account",
+   "options": "M365 Teams Account",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nSent\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Source"
+  },
+  {
+   "default": "Now",
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Created At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_recipient",
+   "fieldtype": "Section Break",
+   "label": "Recipient"
+  },
+  {
+   "default": "Email",
+   "fieldname": "recipient_type",
+   "fieldtype": "Select",
+   "label": "Recipient Type",
+   "options": "Email\nExisting Chat",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.recipient_type=='Email'",
+   "fieldname": "recipient_email",
+   "fieldtype": "Data",
+   "label": "Recipient Email",
+   "mandatory_depends_on": "eval:doc.recipient_type=='Email'",
+   "options": "Email"
+  },
+  {
+   "depends_on": "eval:doc.recipient_type=='Existing Chat'",
+   "fieldname": "recipient_chat_id",
+   "fieldtype": "Data",
+   "label": "Chat ID",
+   "mandatory_depends_on": "eval:doc.recipient_type=='Existing Chat'"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recipient_display_name",
+   "fieldtype": "Data",
+   "label": "Recipient Display Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_chat_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Resolved Chat ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_content",
+   "fieldtype": "Section Break",
+   "label": "Message"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "label": "Content",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.status!='Draft'",
+   "fieldname": "section_break_result",
+   "fieldtype": "Section Break",
+   "label": "Send Result"
+  },
+  {
+   "fieldname": "sent_at",
+   "fieldtype": "Datetime",
+   "label": "Sent At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_message_id",
+   "fieldtype": "Data",
+   "label": "Sent Message ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "Error Message",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-22 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "M365Teams",
+ "name": "M365 Teams Draft Message",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "if_owner": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "created_at",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

@@ -1,7 +1,37 @@
-.DS_Store
-*.pyc
-*.egg-info
+# Byte-compiled / optimized / Python files
+*.py[cod]
+__pycache__/
+*.egg-info/
+.eggs/
+
+# Build / distribution artifacts
+build/
+dist/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets / local config
+.env
+.env.*
+*.local
+
+# Editors / IDEs
+.vscode/
+.idea/
 *.swp
+*.swo
 tags
-node_modules
-__pycache__
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Logs
+*.log
